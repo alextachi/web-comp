@@ -6,6 +6,79 @@
     <title>Web Components Demo</title>
   </head>
   <body>
+    <template id="demo-card-template">
+      <style>
+        *,
+        *::before,
+        *::after {
+          box-sizing: border-box;
+        }
+
+        :host {
+          display: block;
+          --demo-card-accent: #2563eb;
+          --demo-card-bg: #ffffff;
+          --demo-card-border: #dfe5ec;
+        }
+
+        :host([tone="violet"]) {
+          --demo-card-accent: #7c3aed;
+        }
+
+        :host([tone="green"]) {
+          --demo-card-accent: #059669;
+        }
+
+        .card {
+          display: grid;
+          gap: 12px;
+          height: 100%;
+          padding: 18px;
+
+          background: var(--demo-card-bg);
+          border: 1px solid var(--demo-card-border);
+          border-radius: 10px;
+        }
+
+        .tag {
+          display: inline-flex;
+          align-items: center;
+          justify-self: start;
+          min-height: 24px;
+          padding: 0 8px;
+
+          color: var(--demo-card-accent);
+          font-size: 12px;
+          font-weight: 700;
+          line-height: 1;
+
+          background: color-mix(in srgb, var(--demo-card-accent) 10%, white);
+          border-radius: 999px;
+        }
+
+        h3 {
+          margin: 0;
+
+          color: #172033;
+          font-size: 20px;
+          line-height: 1.25;
+        }
+
+        .content {
+          color: #536178;
+          line-height: 1.6;
+        }
+      </style>
+
+      <article class="card" part="card">
+        <span class="tag" part="tag" data-tag></span>
+        <h3 part="title" data-title></h3>
+        <div class="content" part="content">
+          <slot></slot>
+        </div>
+      </article>
+    </template>
+
     <main class="page">
       <section class="hero">
         <p class="eyebrow">Web Components demo</p>
@@ -18,7 +91,19 @@
 
       <section class="panel">
         <h2>Demo area</h2>
-        <p>Components will be added here step by step.</p>
+        <div class="card-grid">
+          <demo-card title="Custom Element" tag="Новое" tone="blue">
+            The browser upgrades this tag after customElements.define runs.
+          </demo-card>
+
+          <demo-card title="Shadow DOM" tag="Популярное" tone="violet">
+            The card markup and internal styles live inside shadow root.
+          </demo-card>
+
+          <demo-card title="CSS bridge" tag="CSS" tone="green">
+            Page styles can still reach exposed parts and CSS custom properties.
+          </demo-card>
+        </div>
       </section>
     </main>
 
