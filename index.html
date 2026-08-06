@@ -79,6 +79,49 @@
       </article>
     </template>
 
+    <template id="status-badge-template">
+      <style>
+        *,
+        *::before,
+        *::after {
+          box-sizing: border-box;
+        }
+
+        :host {
+          display: inline-flex;
+          --badge-bg: #dcfce7;
+          --badge-text: #166534;
+        }
+
+        :host([status="warning"]) {
+          --badge-bg: #fef3c7;
+          --badge-text: #92400e;
+        }
+
+        :host([status="error"]) {
+          --badge-bg: #fee2e2;
+          --badge-text: #991b1b;
+        }
+
+        .badge {
+          display: inline-flex;
+          align-items: center;
+          min-height: 26px;
+          padding: 0 10px;
+
+          color: var(--badge-text);
+          font-size: 13px;
+          font-weight: 700;
+          line-height: 1;
+
+          background: var(--badge-bg);
+          border-radius: 999px;
+        }
+      </style>
+
+      <span class="badge" part="badge" data-label></span>
+    </template>
+
     <main class="page">
       <section class="hero">
         <p class="eyebrow">Web Components demo</p>
@@ -103,6 +146,21 @@
           <demo-card title="CSS bridge" tag="CSS" tone="green">
             Page styles can still reach exposed parts and CSS custom properties.
           </demo-card>
+        </div>
+      </section>
+
+      <section class="panel panel-spaced">
+        <h2>Attributes and properties</h2>
+        <p>
+          The badge reacts to attribute changes and also exposes a small
+          property API.
+        </p>
+
+        <div class="status-demo">
+          <status-badge status="success" label="success"></status-badge>
+          <button class="button" type="button" data-next-status>
+            Next status
+          </button>
         </div>
       </section>
     </main>

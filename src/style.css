@@ -36,6 +36,10 @@ body {
   margin-bottom: 18px;
 }
 
+.panel-spaced {
+  margin-top: 18px;
+}
+
 .eyebrow {
   margin: 0 0 10px;
 
@@ -104,6 +108,34 @@ demo-card:not(:defined) {
   background: #ffffff;
   border: 1px solid #dfe5ec;
   border-radius: 10px;
+}
+
+.status-demo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.button {
+  min-height: 38px;
+  padding: 0 14px;
+
+  color: #ffffff;
+  font-weight: 700;
+
+  background: #172033;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: #27334a;
+}
+
+status-badge::part(badge) {
+  letter-spacing: 0.01em;
 }
 
 @media (max-width: 760px) {
