@@ -1,5 +1,6 @@
 import "./style.css";
 import "./components/demo-card";
+import "./components/demo-tabs";
 import "./components/status-badge";
 
 const badge = document.querySelector("status-badge");

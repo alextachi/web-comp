@@ -122,6 +122,68 @@
       <span class="badge" part="badge" data-label></span>
     </template>
 
+    <template id="demo-tabs-template">
+      <style>
+        *,
+        *::before,
+        *::after {
+          box-sizing: border-box;
+        }
+
+        :host {
+          display: block;
+          --tabs-accent: #2563eb;
+        }
+
+        .tabs {
+          display: grid;
+          gap: 14px;
+        }
+
+        .tab-list {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 8px;
+        }
+
+        ::slotted([slot="tab"]) {
+          min-height: 36px;
+          padding: 0 12px;
+
+          color: #334155;
+          font: inherit;
+          font-weight: 700;
+
+          background: #e2e8f0;
+          border: 0;
+          border-radius: 999px;
+          cursor: pointer;
+        }
+
+        ::slotted([slot="tab"][data-active]) {
+          color: #ffffff;
+          background: var(--tabs-accent);
+        }
+
+        .panel {
+          padding: 16px;
+
+          background: #f8fafc;
+          border: 1px solid #dfe5ec;
+          border-radius: 10px;
+        }
+      </style>
+
+      <div class="tabs">
+        <div class="tab-list" part="tab-list">
+          <slot name="tab"></slot>
+        </div>
+        <div class="panel" part="panel">
+          <slot name="panel"></slot>
+        </div>
+      </div>
+    </template>
+
     <main class="page">
       <section class="hero">
         <p class="eyebrow">Web Components demo</p>
@@ -148,7 +210,7 @@
           </demo-card>
         </div>
       </section>
-
+      
       <section class="panel panel-spaced">
         <h2>Attributes and properties</h2>
         <p>
@@ -162,6 +224,31 @@
             Next status
           </button>
         </div>
+      </section>
+
+      <section class="panel panel-spaced">
+        <h2>Slots</h2>
+        <p>
+          The tab layout is inside Shadow DOM, while buttons and panel content
+          stay in light DOM and are projected with named slots.
+        </p>
+
+        <demo-tabs>
+          <button slot="tab" type="button">Custom elements</button>
+          <button slot="tab" type="button">Shadow DOM</button>
+          <button slot="tab" type="button">CSS</button>
+
+          <p slot="panel">
+            Custom elements are registered with customElements.define and get a
+            lifecycle.
+          </p>
+          <p slot="panel">
+            Shadow DOM keeps internal markup and styles scoped to the component.
+          </p>
+          <p slot="panel">
+            CSS variables, ::part and ::slotted are the main styling bridges.
+          </p>
+        </demo-tabs>
       </section>
     </main>
 
